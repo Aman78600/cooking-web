@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        :root {
+            --primary-color: #bbd3ff;
+            --yes-button-color: #0e24eb;
+            --no-button-color: #000000;
+            --white-color: #ffffff;
+            --black-color: #000000;
+        }
+
+        body {
+            font-family: "Scheherazade New", serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-color);
+        }
+
+        section {
+            height: 100vh;
+            width: 100vw;
+            flex-direction: column;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #gif {
+            height: 20vh;
+        }
+
+        .yes-button {
+            background-color: var(--yes-button-color);
+            color: var(--white-color);
+            border: none;
+            padding: 12px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .no-button {
+            background-color: var(--no-button-color);
+            color: var(--white-color);
+            border: none;
+            padding: 12px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .yes-button:hover {
+            background-color: var(--white-color);
+            color: var(--yes-button-color);
+        }
+        .no-button:hover {
+            background-color: var(--white-color);
+            color: var(--no-button-color);
+        }
+
+        .active{
+            display: flex;
+        }
+         .tenor-gif-embed {
+            pointer-events: none;
+            /* disables click */
+        }
+    </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Qwitcher+Grypen:wght@400;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <section id="s1"  class="active">
+        <div id="gif" class="tenor-gif-embed" data-postid="16190657" data-share-method="host" data-aspect-ratio="1.29555"
+            data-width="100%"></div>
+         <h1>Please teach me cooking!</h1>
+        <p>I'm eager to learn new recipes and cooking techniques.</p>
+        <div>
+            <button  class="yes-button"> Yes, I will teach you!</button>
+            <button  class="no-button n1"> No, I did not teach you!</button>
+        </div>
+    </section>
+
+     <section id="s2" class="">
+        <div id="gif" class="tenor-gif-embed" data-postid="15267386" data-share-method="host" data-aspect-ratio="1.29555"
+            data-width="100%"></div>
+         <h1>Please Please teach me!</h1>
+        <p>agar nahi sikha ya to dek lena!!</p>
+        <div>
+            <button class="yes-button"> Yes, I will teach you!</button>
+            <button class="no-button n2"> No, I did not teach you!</button>
+        </div>
+    </section>
+     <section id="s3" class="">
+        <div id="gif" class="tenor-gif-embed" data-postid="12478322115727723418" data-share-method="host" data-aspect-ratio="1.29555"
+            data-width="100%"></div>
+         <h1>nahi sikha ya to me ro dunga!!</h1>
+        <p>Tumhari sari poll khol dunga!!</p>
+        <div>
+            <button class="yes-button"> Yes, I will teach you!</button>
+            <button class="no-button n3"> No, I did not teach you!</button>
+        </div>
+    </section>
+
+    <section id="s4" class="">
+        <div id="gif" class="tenor-gif-embed" data-postid="10251720541899248280" data-share-method="host" data-aspect-ratio="1.29555"
+            data-width="100%"></div>
+        <h1>i know you never told me no!</h1>
+        <div>
+        </div>
+    </section>
+    
+</body>
+
+<script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+<script>
+    
+const noButton1 = document.querySelector('.n1');
+const noButton2 = document.querySelector('.n2');
+let count_n2 = 5;
+const noButton3 = document.querySelector('.n3');
+const sochlo = document.querySelector('#sochlo');
+const sochlo_list = ["Oh, come on!","Please?","I really want to learn!","Don't be mean!","I'll be a great student!","Cooking is fun!"];
+const yesButtons = document.querySelectorAll('.yes-button');
+const section1 = document.querySelector('#s1');
+const section2 = document.querySelector('#s2');
+const section3 = document.querySelector('#s3');
+const section4 = document.querySelector('#s4');
+
+noButton1.addEventListener('click', () => {
+  section1.classList.remove('active');
+  section2.classList.add('active');
+});
+
+if (count_n2 > 0) {
+  noButton2.addEventListener('mouseover', moveButton1);
+} else {
+  noButton2.addEventListener('click', goToNextSection);
+}
+
+function moveButton1() {
+  noButton2.style.position = 'absolute';
+  noButton2.style.top = Math.random() * (window.innerHeight - noButton2.offsetHeight) + 'px';
+  noButton2.style.left = Math.random() * (window.innerWidth - noButton2.offsetWidth) + 'px';
+  count_n2--;
+  console.log(count_n2);
+
+  if (count_n2 <= 0) {
+    // Remove mouseover event so it stops moving
+    noButton2.removeEventListener('mouseover', moveButton1);
+
+    // Add click event instead
+    noButton2.addEventListener('click', goToNextSection);
+  }
+}
+
+function goToNextSection() {
+  section2.classList.remove('active');
+  section3.classList.add('active');
+}
+
+
+noButton3.addEventListener('mouseover', moveButton2);
+
+function moveButton2() {
+  noButton3.style.position = 'absolute';
+  noButton3.style.top = Math.random() * (window.innerHeight - noButton3.offsetHeight) + 'px';
+  noButton3.style.left = Math.random() * (window.innerWidth - noButton3.offsetWidth) + 'px';
+
+  
+
+  sochlo.innerHTML= sochlo_list[Math.floor(Math.random() * sochlo_list.length)];
+
+
+}
+
+
+yesButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    section1.classList.remove('active');
+    section2.classList.remove('active');
+    section3.classList.remove('active');
+    section4.classList.add('active');
+  });
+});
+
+
+ 
+</script>
+</html>
